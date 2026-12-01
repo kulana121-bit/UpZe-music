@@ -7,7 +7,42 @@ Android `versionCode` always increases, whatever the version name.
 ## Version numbering
 Public releases are tagged `v1.0x` on GitHub and that is the version name the app shows. Older entries below use the
 internal 1.0.x numbers. Mapping: 1.0.7 = **v1.02** (versionCode 32), 1.0.8 = **v1.03** (versionCode 33),
-1.0.9 = **v1.04** (versionCode 34).
+1.0.9 = **v1.04** (versionCode 34), **v1.05** = versionCode 35, **v1.06** = versionCode 36,
+**v1.07** = versionCode 37.
+
+## [v1.07] - 2026-12-01
+_versionCode 37. Full flavor only._
+### Added
+- Android voice-search support: `MEDIA_PLAY_FROM_SEARCH` requests reach UpZe through its media session.
+- Localisation in 11 languages, including Hindi.
+- Recommendations that learn from listening history, likes, skips and sessions (short-, medium- and long-term
+  taste); a "New from artists you play" shelf; search Top Result card and full artist-song listings.
+- Customisation: 12 accent colours, custom HEX colours, Monochrome mode, 8 theme presets with import/export/
+  sharing, text scale / corner shape / density controls, configurable Aura player layouts, bundled open-licence
+  fonts, optional alternate app icon.
+- Smart Downloads (off by default): prepares likely-to-be-played songs on Wi-Fi while charging.
+- Optional per-output EQ profiles (speaker, wired headphones, individual Bluetooth/USB outputs).
+- Last.fm and ListenBrainz scrobbling; Discord Rich Presence.
+- Library Manager with filters, sorting, bulk actions, duplicate cleanup, playlist cleanup and storage-health
+  actions; grid/list playlist sections; Queue Edit/Done mode.
+### Changed
+- Project split into four Gradle modules (`:app`, `:core`, `:dsp`, `:sources`); library, play-stat and download
+  data moved to a Room database layer with Koin dependency injection (older JSON data migrates).
+- FOSS build excludes the Qobuz/Tidal proxy sources and Google Play Services; dependency verification and
+  deterministic packaging.
+- Depth-based sheet and dialog motion replaces the previous full-screen blur effect.
+
+## [v1.06] - 2026-11-24
+_versionCode 36. Full flavor only; a performance release, no features removed._
+### Faster
+- Home, player, dock, lyrics, video, song rows, search and glass screens update only the changed piece of data
+  instead of rebuilding on every player event; the player screen no longer rebuilds every 500 ms.
+- Home top poster is a swipe deck (only the visible page is built); loading skeletons; capped scrolling for long
+  lists; faster startup; Downloads/Library sizes measured off the main thread.
+- Smaller APKs (about 5.4 MB, from about 8.4 MB in v1.05).
+### Added
+- Lyrics translation; make a ringtone from a song; Listen Together join by QR code; redesigned Home widgets
+  (album card, circle, compact, lyrics and wide players).
 
 ## [v1.05] - 2026-11-11
 Pack 2A (tests/stability, part 1 of Pack 2):
