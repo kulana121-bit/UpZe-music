@@ -11,7 +11,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/badge/release-v1.04-FF5358)](https://github.com/kulana121-bit/UpZe-music/releases)
+[![Latest release](https://img.shields.io/badge/release-v1.07-FF5358)](https://github.com/kulana121-bit/UpZe-music/releases)
 [![Telegram](https://img.shields.io/badge/Telegram-UpZe-26A5E4?logo=telegram&logoColor=white)](https://t.me/upzemusic)
 
 [Download](https://github.com/kulana121-bit/UpZe-music/releases) · [Features](#features) · [Build](#build-from-source) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Telegram](https://t.me/upzemusic)
@@ -25,10 +25,13 @@ JioSaavn and other free catalogues, from the music on your phone and from your o
 server, imports your Spotify and YouTube Music libraries, and gives you an EQ, AutoEq headphone profiles and an honest
 upscaler. No ads, no telemetry, no account required.
 
-The latest release also plays video songs, offers AI-powered mixes and recommendations with your own API key, and
-includes podcasts. The project also has an **experimental iOS build**: the Kotlin Multiplatform + Compose
-Multiplatform port lives in [UpZe-KMP](https://github.com/kulana121-bit/UpZe-KMP), and the latest release carries the
-Android APK, and the v1.02 release carries the iOS IPA (see [iOS install](#ios-iphone--ipad)). Both platforms share one
+The current Android release is **v1.07**: it plays video songs, offers AI-powered mixes and recommendations with
+your own API key, includes podcasts, answers Android voice-search requests, speaks 11 languages (including Hindi),
+learns from your listening to make better recommendations, and adds deep theme customisation, a full Library
+Manager, Last.fm/ListenBrainz scrobbling and Discord Rich Presence. The project also has an **experimental iOS
+build**: the Kotlin Multiplatform + Compose Multiplatform port lives in
+[UpZe-KMP](https://github.com/kulana121-bit/UpZe-KMP); the latest release carries the Android APKs, and the v1.02
+release carries the iOS IPA (see [iOS install](#ios-iphone--ipad)). Both platforms share one
 identity — package/bundle ID `com.ravi.musicspot` — so updates always install in place and keep your data.
 
 ## Preview
@@ -75,7 +78,9 @@ Sources can be switched on/off and re-ordered. The router plays from your priori
 match when a source can't play a song (ISRC when present, otherwise title/artist/duration with remix/live/cover guards).
 Queue with reorder, play next, shuffle, repeat, Infinite play, gapless or 0–12 s crossfade; sleep timer with fade;
 playback speed with pitch control (0.5–2×); up to 10 named queues you can switch between; save the whole queue as a
-playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved for offline listening.
+playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved for offline listening. Android
+voice-search requests ("play …") reach UpZe through its media session. **Smart Downloads** (off by default) can
+prepare likely-to-be-played songs on Wi-Fi while charging.
 
 ### Sound engine & EQ
 - Software engine inside ExoPlayer: 10-band graphic EQ, parametric EQ, presets, A/B bypass, preamp with auto headroom,
@@ -88,6 +93,8 @@ playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved fo
 - Loudness normalisation and ReplayGain through one gain stage, so tracks play at even volume without ever
   double-applying gain (both off by default).
 - Pure hi-res output, and bit-perfect USB DAC mode on Android 14+.
+- Optional per-output EQ profiles: separate settings can be remembered for the phone speaker, wired headphones and
+  individual Bluetooth/USB outputs.
 
 ### Lyrics
 - Word-by-word first: Musixmatch (RichSync), LyricsPlus, KuGou (KRC), QQ Music (QRC) and NetEase (YRC) provide
@@ -117,6 +124,10 @@ playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved fo
 - **DJ Mode** (off by default): beat-matched transitions between songs using real detected BPM, with tempo changes
   capped at ±6%.
 - **Listen Together**: listen in sync with friends over a shared room code.
+- Recommendations that learn: autoplay weighs listening history, likes, skips and sessions across short-, medium-
+  and long-term taste, with diversity and skip patterns keeping suggestions from repeating.
+- A "New from artists you play" shelf surfaces recent releases from followed and frequently played artists.
+- Search shows a Top Result card and full artist-song listings.
 
 ### UI, dock & motion
 - Material 3 with dynamic colour from the artwork; Dark, Light, System and Pure black themes.
@@ -124,6 +135,11 @@ playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved fo
 - Several Home, Now Playing and dock designs to pick from at first launch or in Settings › Appearance.
 - One shared Material-motion spec for sheets, dialogs, menus and page transitions; Reduce motion makes them instant.
 - Effects setting (Auto / Full / Lite) to match animation load to your phone.
+- Make it yours: 12 accent colours, custom HEX colours and a Monochrome mode; 8 theme presets with import,
+  export and sharing; text scale, corner shape and interface density controls; a configurable Aura player layout;
+  bundled open-licence fonts and an optional alternate app icon.
+- Localised in 11 languages, including Hindi.
+- Depth-based sheet and dialog motion.
 - Tablet layout with a side rail.
 
 ### Home-screen widgets
@@ -131,6 +147,12 @@ playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved fo
 
 ### Android Auto
 - Browse your library, playlists and queues from your car's screen through the Android Auto media browser.
+
+### Library & integrations
+- **Library Manager**: filters, sorting, bulk actions, duplicate cleanup, playlist cleanup and storage-health
+  actions; grid/list view for playlist sections and a clear Queue Edit/Done mode.
+- **Scrobbling**: Last.fm and ListenBrainz.
+- **Discord Rich Presence**: show the currently playing track on Discord.
 
 ### Accounts & updates
 - Optional Google (YouTube Music library) and Spotify sign-in through locked-down WebViews; cookies are encrypted with
@@ -145,7 +167,7 @@ playlist; downloads (WorkManager, Wi-Fi-only option) with synced lyrics saved fo
 
 1. Open the [latest release](https://github.com/kulana121-bit/UpZe-music/releases) and download the APK that fits
    your phone. Pick your processor — `arm64-v8a` for most modern phones, `armeabi-v7a` for older 32-bit phones,
-   `x86`/`x86_64` for emulators and Intel devices — or grab `universal`, which runs everywhere. (The **foss**
+   `x86_64` for emulators and Intel devices — or grab `universal`, which runs everywhere (including x86). (The **foss**
    flavor, without the in-app updater and the Monochrome/Qobuz sources, lives in the F-Droid repository below.)
 2. Open the APK on your phone. If asked, allow your browser or file manager to **install unknown apps**.
 3. Tap **Install**. Later versions install over it and keep your data, and the app tells you when one is out.
@@ -211,17 +233,17 @@ Central and JitPack (NewPipe Extractor).
 git clone https://github.com/kulana121-bit/UpZe-music.git
 cd UpZe-music
 ./gradlew :app:assembleDebug          # debug APK: app/build/outputs/apk/debug/ (package com.ravi.musicspot.debug)
-./gradlew :app:testDebugUnitTest      # JVM + Robolectric unit tests
-./gradlew :app:lintDebug              # Android lint (NewApi is an error: minSdk 26 must keep working)
+./gradlew :app:testFullDebugUnitTest      # JVM + Robolectric unit tests
+./gradlew :app:lintFullDebug              # Android lint (NewApi is an error: minSdk 26 must keep working)
 ```
 
 Release builds are signed with the project's permanent key, which is **never** in this repository. Point the build at
 a properties file with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`:
 
 ```sh
-MUSICSPOT_KEYSTORE_PROPERTIES=/path/to/keystore.properties ./gradlew :app:assembleRelease
-# or: ./gradlew :app:assembleRelease -PkeystoreProperties=/path/to/keystore.properties
-# or: ./gradlew :app:assembleRelease -PunsignedRelease=true   (unsigned APK)
+MUSICSPOT_KEYSTORE_PROPERTIES=/path/to/keystore.properties ./gradlew :app:assembleFullRelease
+# or: ./gradlew :app:assembleFullRelease -PkeystoreProperties=/path/to/keystore.properties
+# or: ./gradlew :app:assembleFullRelease -PunsignedRelease=true   (unsigned APK)
 ```
 
 The release build fails rather than fall back to the debug key.
@@ -229,7 +251,7 @@ The release build fails rather than fall back to the debug key.
 ### Releasing a new version
 
 1. Bump `versionCode` (must always increase) and `versionName` in `app/build.gradle.kts`, and add a `CHANGELOG.md` entry.
-2. Build `:app:assembleRelease` signed with **the same key** as every earlier release (Android refuses an update
+2. Build `:app:assembleFullRelease` signed with **the same key** as every earlier release (Android refuses an update
    signed with a different key) and keep the R8 `mapping.txt`.
 3. Create a GitHub Release with the tag `vX.Y.Z` (matching `versionName`), paste the changelog entry as the notes, and
    attach the signed full-flavor APKs (per-ABI plus universal). The foss flavor ships through the F-Droid
@@ -237,6 +259,9 @@ The release build fails rather than fall back to the debug key.
 4. Installed copies find it through the in-app updater (`/releases/latest`, first `.apk` asset).
 
 ## Project structure
+
+The Gradle build is split into four modules — `:app`, `:core`, `:dsp` and `:sources` — with a Room database layer
+for library, play-stat and download data, and Koin dependency injection.
 
 ```
 app/src/main/java/com/ravi/musicspot/
@@ -271,7 +296,7 @@ platform layers, plus a thin SwiftUI host app for iOS.
 
 Kotlin 2.4 · Jetpack Compose & Material 3 · Kotlin Multiplatform & Compose Multiplatform for the iOS build
 ([UpZe-KMP](https://github.com/kulana121-bit/UpZe-KMP)) · AndroidX Media3 (ExoPlayer, MediaSession) · Kotlin coroutines & Flow ·
-kotlinx.serialization · OkHttp · Coil 3 · WorkManager · NewPipe Extractor · Kyant Backdrop & Haze · Gradle 9.5 with
+kotlinx.serialization · Room · Koin · OkHttp · Coil 3 · WorkManager · NewPipe Extractor · Kyant Backdrop & Haze · Gradle 9.5 with
 AGP 9.3 · JUnit 4 & Robolectric.
 
 ## Roadmap
@@ -281,7 +306,7 @@ AGP 9.3 · JUnit 4 & Robolectric.
 - [x] Android Auto browsing
 - [x] More widget sizes — four widgets: Now Playing, Compact, Stats, Shortcuts
 - [ ] Lock-screen lyrics view
-- [ ] Translations
+- [x] Translations — 11 languages, including Hindi
 - [ ] Fix SoundCloud once NewPipe Extractor supports it again
 
 Ideas and votes are welcome in [issues](https://github.com/kulana121-bit/UpZe-music/issues).
