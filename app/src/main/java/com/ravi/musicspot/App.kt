@@ -29,7 +29,6 @@ import com.ravi.musicspot.lyrics.LyricsProvider
 import com.ravi.musicspot.lyrics.LyricsQuery
 import com.ravi.musicspot.lyrics.Lyrics
 import com.ravi.musicspot.lyrics.MusixmatchProvider
-import com.ravi.musicspot.lyrics.NetEaseProvider
 import com.ravi.musicspot.lyrics.QQMusicProvider
 import com.ravi.musicspot.lyrics.YtLyricsProvider
 import com.ravi.musicspot.model.SourceKind
@@ -42,7 +41,6 @@ import com.ravi.musicspot.source.JellyfinSource
 import com.ravi.musicspot.source.JioSaavnSource
 import com.ravi.musicspot.source.LocalSource
 import com.ravi.musicspot.source.MonochromeSource
-import com.ravi.musicspot.source.NetEaseSource
 import com.ravi.musicspot.source.QobuzProxySource
 import com.ravi.musicspot.source.SoundCloudSource
 import com.ravi.musicspot.source.SourceManager
@@ -142,13 +140,12 @@ object Graph {
         archive = ArchiveSource(en(SourceKind.ARCHIVE))
         subsonic = SubsonicSource({ accounts.get(Account.Service.SUBSONIC) }, en(SourceKind.SUBSONIC))
         jellyfin = JellyfinSource({ accounts.get(Account.Service.JELLYFIN) }, en(SourceKind.JELLYFIN))
-        val netease = NetEaseSource(en(SourceKind.NETEASE))
         val monochrome = MonochromeSource(en(SourceKind.MONOCHROME))
         val qobuz = QobuzProxySource(en(SourceKind.QOBUZ))
         sources = SourceManager(
             mapOf(
                 SourceKind.YOUTUBE to yt, SourceKind.JIOSAAVN to jiosaavn, SourceKind.LOCAL to local,
-                SourceKind.NETEASE to netease, SourceKind.MONOCHROME to monochrome, SourceKind.QOBUZ to qobuz,
+                SourceKind.MONOCHROME to monochrome, SourceKind.QOBUZ to qobuz,
                 SourceKind.AUDIUS to AudiusSource(en(SourceKind.AUDIUS)), SourceKind.SOUNDCLOUD to SoundCloudSource(en(SourceKind.SOUNDCLOUD)),
                 SourceKind.JAMENDO to JamendoSource({ settings.value.jamendoClientId }, en(SourceKind.JAMENDO)),
                 SourceKind.ARCHIVE to archive, SourceKind.SUBSONIC to subsonic, SourceKind.JELLYFIN to jellyfin,
@@ -249,7 +246,7 @@ object Graph {
     // ---- lyrics ----------------------------------------------------------------------------------------------
     private val providers: Map<String, LyricsProvider> by lazy {
         listOf(
-            LyricsPlusProvider, MusixmatchProvider, AmllProvider, KuGouProvider, NetEaseProvider,
+            LyricsPlusProvider, MusixmatchProvider, AmllProvider, KuGouProvider,
             QQMusicProvider, JioSaavnLyricsProvider, LrcLib,
             YtLyricsProvider { vid -> yt.lyrics(vid)?.let { it.text to it.source } },
             LyricsOvhProvider
