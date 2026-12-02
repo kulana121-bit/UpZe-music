@@ -53,7 +53,7 @@ private val ENTRIES = listOf(
     Entry("stats", Icons.Rounded.Insights, "Listen stats", "stats statistics top most played repeated songs artists albums week month year wrapped minutes"), // 1.0.2
     Entry("ai", Icons.Rounded.AutoAwesome, "AI Integration", "ai api key openai gemini groq openrouter claude deepseek mistral mix playlist suggestion"), // 1.0.2
     Entry("sound", Icons.Rounded.Equalizer, "Sound", "equalizer eq parametric preset autoeq headphone preamp bass widener enhance upscale resampler bypass"),
-    Entry("lyrics", Icons.Rounded.Lyrics, "Lyrics", "provider order lrclib kugou netease sync offset romanize live lyrics motion lyrics kinetic animated"),
+    Entry("lyrics", Icons.Rounded.Lyrics, "Lyrics", "provider order lrclib kugou sync offset romanize live lyrics motion lyrics kinetic animated"),
     // 1.0.1: the Customize flow and the artist picker are reachable straight from Settings (and its search).
     Entry("customize", Icons.Rounded.AutoAwesome, "Customize", "setup design look theme glass player dock home artists motion wizard run again onboarding", Route.Customize),
     Entry("artists", Icons.Rounded.Person, "Your artists", "artists favourite pick seed for you home recommendations tune", Route.Artists),
