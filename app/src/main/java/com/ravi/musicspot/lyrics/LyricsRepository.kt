@@ -74,10 +74,6 @@ object KuGouProvider : LyricsProvider {
     override suspend fun lookup(q: LyricsQuery) = runInterruptible(Dispatchers.IO) { KuGou.lookup(q.title, q.artist, q.durationMs) }
 }
 
-object NetEaseProvider : LyricsProvider {
-    override val id = "netease"; override val label = "NetEase Cloud Music (synced & word-by-word)"
-    override suspend fun lookup(q: LyricsQuery) = runInterruptible(Dispatchers.IO) { NetEase.lookup(q.title, q.artist, q.durationMs) }
-}
 
 object QQMusicProvider : LyricsProvider {
     override val id = "qqmusic"; override val label = "QQ Music (synced & QRC)"
