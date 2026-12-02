@@ -94,12 +94,12 @@ data class AppSettings(
     val mobileQuality: Quality = Quality.LOSSLESS,
     val downloadQuality: Quality = Quality.MAX,
     val sourcePriority: List<SourceKind> = DEFAULT_PRIORITY,
-    val enabledSources: Set<SourceKind> = setOf(SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.NETEASE, SourceKind.JIOSAAVN, SourceKind.YOUTUBE),
+    val enabledSources: Set<SourceKind> = setOf(SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.JIOSAAVN, SourceKind.YOUTUBE),
     val jamendoClientId: String? = null,
     val lyricsOrder: List<String> = DEFAULT_LYRICS_ORDER,
     /** 1.0.7: which [ORDER_REVISION] the saved source/lyrics orders were last migrated to. */
     val orderRevision: Int = 0,
-    val lyricsEnabled: Set<String> = setOf("lyricsplus", "musixmatch", "amll", "kugou", "netease", "qqmusic", "jiosaavn_lyrics", "lrclib", "ytmusic", "lyricsovh"),
+    val lyricsEnabled: Set<String> = setOf("lyricsplus", "musixmatch", "amll", "kugou", "qqmusic", "jiosaavn_lyrics", "lrclib", "ytmusic", "lyricsovh"),
     val lyricsOffsetMs: Int = 0,
     val romanize: Boolean = false,
     /** 1.0.8: Now Playing shows Live lyrics (kinetic, beat-reactive lyrics around the screen) instead of the artwork. */
@@ -194,14 +194,14 @@ data class AppSettings(
          * (Local, Subsonic, Jellyfin: lossless when the files are). Then Audius, Jamendo, Internet Archive, SoundCloud.
          */
         val DEFAULT_PRIORITY = listOf(
-            SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.NETEASE, SourceKind.LOCAL, SourceKind.SUBSONIC, SourceKind.JELLYFIN,
+            SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.LOCAL, SourceKind.SUBSONIC, SourceKind.JELLYFIN,
             SourceKind.AUDIUS, SourceKind.JAMENDO, SourceKind.ARCHIVE, SourceKind.SOUNDCLOUD,
             SourceKind.JIOSAAVN, SourceKind.YOUTUBE,
         )
 
         /** 1.0.7: lyrics providers by what they can return: word-by-word first, then line-synced, then plain. */
         val DEFAULT_LYRICS_ORDER = listOf(
-            "lyricsplus", "amll", "musixmatch", "qqmusic", "netease", "kugou", // word-by-word (falls back to line)
+            "lyricsplus", "amll", "musixmatch", "qqmusic", "kugou", // word-by-word (falls back to line)
             "lrclib", "jiosaavn_lyrics",                                         // line-by-line
             "ytmusic", "lyricsovh",                                              // plain text
         )
@@ -221,7 +221,7 @@ class SettingsRepo(dir: File) {
     fun load() {
         file.read()?.let { s ->
             // New sources added in later versions join the priority list at the end.
-            val prio = (s.sourcePriority + AppSettings.DEFAULT_PRIORITY).distinct().filter { it != SourceKind.SPOTIFY }
+            val prio = (s.sourcePriority + AppSettings.DEFAULT_PRIORITY).distinct().filter { it != SourceKind.SPOTIFY && it != SourceKind.NETEASE }
             val lyr = (s.lyricsOrder + AppSettings.DEFAULT_LYRICS_ORDER).distinct()
             // 1.0.7 one-time move to the new orders (lossless → … → JioSaavn → YouTube Music; word → line → plain).
             // Later reorders by the user in Settings are kept, because the revision is saved with them.
