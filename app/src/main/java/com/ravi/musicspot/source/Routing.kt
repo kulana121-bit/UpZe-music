@@ -104,7 +104,7 @@ object QualityEstimate {
     }
 
     /** 1.0.7: the sources that can stream lossless, used by the in-song upgrade. */
-    val LOSSLESS_SOURCES = listOf(SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.NETEASE, SourceKind.LOCAL, SourceKind.SUBSONIC, SourceKind.JELLYFIN)
+    val LOSSLESS_SOURCES = listOf(SourceKind.QOBUZ, SourceKind.MONOCHROME, SourceKind.LOCAL, SourceKind.SUBSONIC, SourceKind.JELLYFIN)
 
     /** Rough rank in "kbps-equivalent": lossless 1000+, else the known/expected bitrate. */
     fun rank(t: Track, quality: Quality, premium: Boolean): Int {
@@ -113,7 +113,7 @@ object QualityEstimate {
         return when (t.source) {
             SourceKind.JIOSAAVN -> 320
             SourceKind.YOUTUBE -> if (premium) 256 else 160
-            SourceKind.NETEASE -> 320
+            SourceKind.NETEASE -> 0
             SourceKind.MONOCHROME, SourceKind.QOBUZ -> 1411
             SourceKind.AUDIUS -> 320
             SourceKind.JAMENDO -> 200
@@ -152,14 +152,14 @@ object SourceRouter {
 
     /** Which other sources are worth searching for a match of [original] (cost control: only ones that could win). */
     fun sourcesToSearch(original: Track, priority: List<SourceKind>, enabled: Set<SourceKind>, quality: Quality, premium: Boolean): List<SourceKind> {
-        val searchable = setOf(SourceKind.YOUTUBE, SourceKind.JIOSAAVN, SourceKind.NETEASE, SourceKind.MONOCHROME, SourceKind.QOBUZ, SourceKind.AUDIUS, SourceKind.JAMENDO, SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL)
+        val searchable = setOf(SourceKind.YOUTUBE, SourceKind.JIOSAAVN, SourceKind.MONOCHROME, SourceKind.QOBUZ, SourceKind.AUDIUS, SourceKind.JAMENDO, SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL)
         val candidates = priority.filter { it in enabled && it in searchable && it != original.source }
         if (!original.source.playable) return candidates // Spotify metadata: must find something
         return when (quality) {
             Quality.AUTO, Quality.HIGH -> candidates.takeWhile { it != original.source }.filter { priority.indexOf(it) < priority.indexOf(original.source) }
             Quality.MAX, Quality.LOSSLESS -> {
                 val mine = QualityEstimate.rank(original, quality, premium)
-                candidates.filter { QualityEstimate.rank(Track("${it.prefix}:x", "", "", format = if (it in setOf(SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL, SourceKind.NETEASE, SourceKind.MONOCHROME, SourceKind.QOBUZ)) "flac" else null), quality, premium) > mine }
+                candidates.filter { QualityEstimate.rank(Track("${it.prefix}:x", "", "", format = if (it in setOf(SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL, SourceKind.MONOCHROME, SourceKind.QOBUZ)) "flac" else null), quality, premium) > mine }
             }
         }
     }
