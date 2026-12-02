@@ -14,13 +14,13 @@ enum class SourceKind(val label: String, val prefix: String) {
     SUBSONIC("Subsonic / Navidrome", "sub"),
     JELLYFIN("Jellyfin", "jf"),
     SPOTIFY("Spotify (metadata only)", "sp"),
-    NETEASE("NetEase Cloud Music", "ne"),
+    NETEASE("NetEase Cloud Music (retired)", "ne"),
     MONOCHROME("Tidal / Monochrome HiFi", "mono"),
     QOBUZ("Qobuz (Lossless Proxy)", "qob"),
     /** 1.0.2: live radio stations (Radio Browser); no duration, never cached or downloaded. */
     RADIO("Live radio", "rb");
 
-    val playable: Boolean get() = this != SPOTIFY
+    val playable: Boolean get() = this != SPOTIFY && this != NETEASE
     val isLive: Boolean get() = this == RADIO
 
     companion object {
