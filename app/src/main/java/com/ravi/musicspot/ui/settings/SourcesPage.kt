@@ -60,7 +60,7 @@ fun SourcesPage() {
         SourceKind.LOCAL -> if (Graph.local.hasPermission()) "Files on this phone · native quality" else "Needs permission to read audio files"
         SourceKind.SUBSONIC -> accounts.firstOrNull { it.service == Account.Service.SUBSONIC }?.let { "${it.name} @ ${it.extra?.removePrefix("https://")}" } ?: "Needs a server (below)"
         SourceKind.JELLYFIN -> accounts.firstOrNull { it.service == Account.Service.JELLYFIN }?.let { "${it.name} @ ${it.extra?.substringBefore('|')?.removePrefix("https://")}" } ?: "Needs a server (below)"
-        SourceKind.NETEASE -> "Lossless FLAC (up to 24-bit) & 320 kbps MP3"
+        SourceKind.NETEASE -> ""
         SourceKind.MONOCHROME -> "Tidal catalogue · FLAC 16-bit / 24-bit Hi-Res via mirror pool"
         SourceKind.QOBUZ -> "Qobuz catalogue · FLAC up to 24-bit via proxy (experimental)"
         SourceKind.SPOTIFY, SourceKind.RADIO -> ""
