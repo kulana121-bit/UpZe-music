@@ -84,7 +84,7 @@ import com.ravi.musicspot.yt.SearchFilter
 import kotlinx.coroutines.delay
 
 private enum class Where(val label: String, val kind: SourceKind?) {
-    YT("YouTube Music", SourceKind.YOUTUBE), JS("JioSaavn", SourceKind.JIOSAAVN), NE("NetEase", SourceKind.NETEASE),
+    YT("YouTube Music", SourceKind.YOUTUBE), JS("JioSaavn", SourceKind.JIOSAAVN),
     MONO("Tidal / Mono", SourceKind.MONOCHROME), QOB("Qobuz", SourceKind.QOBUZ),
     DEVICE("On this device", SourceKind.LOCAL), SERVERS("My servers", null), AUDIUS("Audius", SourceKind.AUDIUS),
     SC("SoundCloud", SourceKind.SOUNDCLOUD), JM("Jamendo", SourceKind.JAMENDO), IA("Internet Archive", SourceKind.ARCHIVE),
