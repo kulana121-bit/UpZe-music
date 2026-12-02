@@ -326,6 +326,6 @@ class SourceManager(
         /** Kept for callers/tests that read the old name. */
         const val RACE_AFTER_MS = HEDGE_AFTER_MS
         const val FALLBACK_RESOLVE_MS = 12_000L
-        private val FALLBACK_SEARCHABLE = setOf(SourceKind.JIOSAAVN, SourceKind.NETEASE, SourceKind.MONOCHROME, SourceKind.QOBUZ, SourceKind.AUDIUS, SourceKind.JAMENDO, SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL, SourceKind.ARCHIVE)
+        private val FALLBACK_SEARCHABLE = setOf(SourceKind.JIOSAAVN, SourceKind.MONOCHROME, SourceKind.QOBUZ, SourceKind.AUDIUS, SourceKind.JAMENDO, SourceKind.SUBSONIC, SourceKind.JELLYFIN, SourceKind.LOCAL, SourceKind.ARCHIVE)
     }
 }
