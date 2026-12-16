@@ -66,7 +66,6 @@ identity — package/bundle ID `com.ravi.musicspot` — so updates always instal
 | JioSaavn | Catalogue, 320 kbps AAC where available; automatic fallback when YouTube refuses a stream |
 | Monochrome (Tidal HiFi) | True lossless FLAC (16-bit/44.1 kHz); a stream is only labelled lossless after its FLAC header checks out |
 | Qobuz (lossless proxy) | Lossless FLAC through community proxy endpoints |
-| NetEase Cloud Music | Large Chinese and international catalogue |
 | Live radio | Thousands of stations via Radio Browser; live only — never cached or downloaded |
 | Audius · Jamendo · Internet Archive | Official APIs; FLAC where offered (Jamendo needs your free client_id) |
 | SoundCloud | Via NewPipe Extractor (off by default; currently broken upstream) |
@@ -176,6 +175,13 @@ Requirements: Android 8.0 (API 26) or newer.
 
 > Coming from MusicSpot? UpZe keeps the package name `com.ravi.musicspot` and the same signing key, so it installs
 > over MusicSpot 2.0.x and keeps your library, settings and sign-ins.
+
+### Android — Obtainium (automatic updates from GitHub)
+
+[Obtainium](https://github.com/ImranR98/Obtainium) tracks GitHub releases and updates apps automatically.
+Add this repository URL in Obtainium and it will keep UpZe up to date:
+
+`https://github.com/kulana121-bit/UpZe-music`
 
 ### Android — F-Droid (automatic updates, no account)
 
@@ -312,6 +318,8 @@ AGP 9.3 · JUnit 4 & Robolectric.
 Ideas and votes are welcome in [issues](https://github.com/kulana121-bit/UpZe-music/issues).
 
 ## Contributing
+
+If UpZe is useful to you, a ⭐ star helps other people find it — that is the best free promotion an open-source app can get.
 
 Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md) first. Security problems: see [SECURITY.md](SECURITY.md).
