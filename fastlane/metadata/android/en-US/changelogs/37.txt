@@ -1,0 +1,1 @@
+UpZe 1.07 — smoother playback, synced lyrics improvements, and bug fixes. FOSS flavor for F-Droid: no in-app updater.

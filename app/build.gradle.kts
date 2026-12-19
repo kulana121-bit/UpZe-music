@@ -201,3 +201,10 @@ dependencies {
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
+
+// F-Droid RFP feedback: io.opencensus (flagged as Tracker) is not used by the app
+// and is not in the runtime dependency graph; exclude it from every app
+// configuration so it cannot slip in transitively.
+configurations.configureEach {
+    exclude(group = "io.opencensus")
+}

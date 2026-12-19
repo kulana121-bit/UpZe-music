@@ -1,0 +1,7 @@
+UpZe is a free, open-source Android music player (Kotlin + Jetpack Compose + Media3). It plays music from 10+ sources in one app — YouTube Music, JioSaavn (320 kbps), true lossless FLAC, local files, and Subsonic/Jellyfin servers — with no ads, no tracking, and no account required.
+
+Features include word-by-word synced lyrics with animated Motion Lyrics, video songs, AI mixes and discovery, podcasts, DJ mode, a 10-band + parametric EQ with AutoEq, 3D Sound, Android Auto, home-screen widgets, offline downloads with synced lyrics, and Listen Together sessions.
+
+Anti-features: NonFreeNet — the app streams from network music services (YouTube Music, JioSaavn, and others).
+
+The F-Droid build uses the foss flavor: no in-app updater (F-Droid updates the app) and no REQUEST_INSTALL_PACKAGES permission.
