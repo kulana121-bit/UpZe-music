@@ -115,7 +115,7 @@ android {
         // Lint itself crashes in BidirectionalTextDetector (NoSuchMethodError in
         // JavaDocParser, tool-version mismatch) and fails CI; disable that one
         // detector until the lint/AGP versions align again.
-        disable += setOf("BidirectionalText")
+        disable += setOf("BidiSpoofing")
         xmlReport = true
         htmlReport = true
     }
