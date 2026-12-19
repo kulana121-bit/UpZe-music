@@ -112,6 +112,10 @@ android {
         abortOnError = false
         // v2.0.1: Ravi's phone is Android 10 (API 29). Any un-guarded newer API is an error, never a warning.
         error += setOf("NewApi", "WrongConstant")
+        // Lint itself crashes in BidirectionalTextDetector (NoSuchMethodError in
+        // JavaDocParser, tool-version mismatch) and fails CI; disable that one
+        // detector until the lint/AGP versions align again.
+        disable += setOf("BidirectionalText")
         xmlReport = true
         htmlReport = true
     }
